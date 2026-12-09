@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+pymysql
+cryptography
+python-jose[cryptography]
+passlib[bcrypt]
+pydantic[email]
+python-multipart
+PyJWT==2.15.1
+pwdlib[argon2]==0.4.2
