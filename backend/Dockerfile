@@ -1,10 +1,17 @@
 FROM python:3.13-slim
 
+# Apply available Debian security updates
+RUN apt-get update && \
+    apt-get upgrade -y && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
+
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
 
 WORKDIR /app
 
+# Install Python dependencies
 COPY requirements.txt .
 
 RUN python -m pip install --no-cache-dir -r requirements.txt && \
@@ -16,8 +23,10 @@ RUN python -m pip install --no-cache-dir -r requirements.txt && \
       /usr/local/bin/pip3 \
       /usr/local/bin/pip3.13
 
+# Copy application source
 COPY app ./app
 
+# Create non-root application user
 RUN useradd --create-home --uid 10001 appuser && \
     chown -R appuser:appuser /app
 
